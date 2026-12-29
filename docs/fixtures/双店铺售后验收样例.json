@@ -1,0 +1,112 @@
+{
+  "说明": "虚构的店铺服务承诺。测试人员设置登录身份，店铺身份不由问答请求指定。以下是测试设计数据，不是项目自带的导入格式。",
+  "规则": [
+    {
+      "store": "A",
+      "sku": "A-CUP",
+      "version": "A1",
+      "text": "本款保温杯可免费补寄一次杯盖。",
+      "freeLimit": 1
+    },
+    {
+      "store": "A",
+      "sku": "A-CUP",
+      "version": "A2",
+      "text": "补寄杯盖需付费。",
+      "freeLimit": 0
+    },
+    {
+      "store": "B",
+      "sku": "B-CUP",
+      "version": "B1",
+      "text": "本款保温杯可免费补寄两次杯盖。",
+      "freeLimit": 2
+    }
+  ],
+  "当前版本": {
+    "A": "A2",
+    "B": "B1"
+  },
+  "订单行": [
+    {
+      "store": "A",
+      "line": "L1",
+      "sku": "A-CUP",
+      "version": "A1",
+      "used": 0
+    },
+    {
+      "store": "A",
+      "line": "L2",
+      "sku": "A-CUP",
+      "version": "A2",
+      "used": 0
+    },
+    {
+      "store": "A",
+      "line": "L3",
+      "sku": "A-CUP",
+      "version": "A1",
+      "used": 1
+    },
+    {
+      "store": "A",
+      "line": "L4",
+      "sku": "A-CUP",
+      "version": null,
+      "used": 0
+    },
+    {
+      "store": "B",
+      "line": "L5",
+      "sku": "B-CUP",
+      "version": "B1",
+      "used": 1
+    }
+  ],
+  "问题": "这单还能免费补寄杯盖吗？",
+  "用例": [
+    {
+      "sessionStore": "A",
+      "line": "L1",
+      "expected": "可免费",
+      "cite": "A1"
+    },
+    {
+      "sessionStore": "A",
+      "line": "L2",
+      "expected": "需付费",
+      "cite": "A2"
+    },
+    {
+      "sessionStore": "A",
+      "line": "L3",
+      "expected": "免费次数已用完",
+      "cite": "A1"
+    },
+    {
+      "sessionStore": "A",
+      "line": "L4",
+      "expected": "转人工",
+      "cite": null
+    },
+    {
+      "sessionStore": "A",
+      "line": "L5",
+      "expected": "不可访问，不泄露订单信息",
+      "cite": null
+    },
+    {
+      "sessionStore": "B",
+      "line": "L5",
+      "expected": "可免费",
+      "cite": "B1"
+    },
+    {
+      "sessionStore": "B",
+      "line": "L2",
+      "expected": "不可访问，不泄露订单信息",
+      "cite": null
+    }
+  ]
+}

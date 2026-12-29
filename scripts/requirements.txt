@@ -1,0 +1,7 @@
+bcrypt
+requests
+aiohttp
+openpyxl
+reportlab
+playwright
+imageio-ffmpeg
