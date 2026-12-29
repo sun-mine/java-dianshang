@@ -34,7 +34,7 @@
         <aliyun-sdk-oss-version>3.18.5</aliyun-sdk-oss-version>
         <aliyun-sdk-dysms-version>2.0.9</aliyun-sdk-dysms-version>
         <jwt-version>0.13.0</jwt-version>
-        <druid-version>1.2.16</druid-version>
+        <druid-version>1.2.28</druid-version>
         <simple-http-version>1.0.3</simple-http-version>
 
         <poi-version>6.0.1</poi-version>
