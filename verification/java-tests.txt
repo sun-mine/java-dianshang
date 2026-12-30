@@ -1,0 +1,10 @@
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.modules.knowledge.PromiseIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.modules.knowledge.PromiseServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.controller.seller.knowledge.PromiseStoreControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.knowledge.KnowledgeLibraryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.knowledge.SearchEngineTest
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.modules.goods.serviceimpl.GoodsImportV2ServiceImplImportTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.message.RedisQueueConsumerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, in cn.lili.controller.seller.order.OrderStoreControllerSecurityTest
+[INFO] BUILD SUCCESS

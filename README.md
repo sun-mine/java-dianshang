@@ -1,3 +1,55 @@
+# Java 电商 · 商家商品知识与售后工作台
+
+基于 Lilishop 的多店铺商家平台二次开发。两家店出售相似商品，服务承诺各不相同。顾客问“我去年买的杯子还能免费补寄吗”，Java 按订单行核对成交版本和剩余额度；顾客问“能用洗碗机吗”，助手查找该店该规格已发布的公开说明并引用原文。
+
+[分级验收清单](verification/剩余任务.md) · [验收报告与限制](verification/验收报告.md) · [57 秒演示](verification/demo.mp4) · [六周开发计划](docs/快手商家平台二次开发计划.md) · [双店铺样例](docs/fixtures/双店铺售后验收样例.json)
+
+![客服助手示例](verification/assistant.png)
+
+## 本地运行
+
+在这台 Mac 上，工作台使用已有的 MySQL 3306 和 Redis 6379。项目数据存放在 MySQL 的 `lilishop_workbench` 库，Redis 使用 DB 15。运行以下命令启动工作台。
+
+```bash
+cd "$HOME/code/java_电商"
+./scripts/start.sh
+open 'http://127.0.0.1:10002/knowledge.html?order=SO-A'
+pbcopy < .kb/demo-password
+```
+
+- 用店长 `kb1owner` 登录，粘贴上一步复制的本地随机密码。运营为 `kb1editor`，客服为 `kb1agent`。另一家店将数字 1 换成 2。只能在隔离的本地演示库中使用。
+- 在订单服务中分别核对 A1、A2、A3、A4。初始状态对应免费一次、付费、次数用完和缺少证据。实际申请会占用演示额度，取消待处理申请才会归还。
+- 选 A1 的“咨询”，生成补寄回复。再输入“可以放进洗碗机吗”，检查是否引用《清洁方式》。在商品承诺中可修订、发布并模拟新订单，旧单仍然查询历史版本。
+- 用 `./scripts/start.sh --dual` 增加第二个 Java 实例。用 `./scripts/stop.sh` 停工作台和 API，追加 `--all` 可停止项目的 Elasticsearch 及旧演示实例。已有的 MySQL 3306 与 Redis 6379 由本机管理。重新编译并启动可运行 `KB_BUILD=1 ./scripts/start.sh`。
+
+## 商家后台演示
+
+1. 在「导入任务」中打开[多规格商品导入](http://127.0.0.1:10002/catalog.html)。原商家端组件会返回成功商品 ID 与失败行。商品资料以草稿进入审核。完整的浏览器导入、买家登录、购物车、下单、改版再下单和取消验证可运行 `./scripts/checkout-smoke.sh`。
+2. 在「导入任务」上传 TXT、PDF 或 FAQ 表格。运营和店长能下载本店原件。Mac 上安装 Swift 编译工具后可识别无文本层的扫描页，带 OCR 标识的草稿需人工核对。
+3. 在「历史查询」筛选商品、订单、资料、待办、审计或补寄。在「运营配置」修改员工角色和限流。撤销运营权限会作废尚未完成的导入，重新授权后需要显式重试。
+4. 在「交易沙箱」用 8800100 创建甲店订单，模拟付款、发货、签收和全额退款。沙箱只操作本地专用订单，不会扣款或寄件。[沙箱与生产接入说明](verification/生产接入说明.md)
+
+## 面试证据
+
+[交易与买家下单](verification/checkout.json) · [Java 与 Redis 压测](verification/压测报告.md) · [消费者故障恢复](verification/failover.json) · [关系模型与工具调用](verification/关系建模与Agent源码.md) · [检索评测](verification/引用评测.md)
+
+## 核心代码
+
+| 问题 | 实现 |
+|---|---|
+| 新规则会影响老订单吗 | [交易事件绑定](framework/src/main/java/cn/lili/modules/knowledge/OrderPromiseBinder.java) 和 [版本读取](framework/src/main/java/cn/lili/modules/knowledge/PromiseService.java) |
+| 两个人同时申请最后一次怎么办 | [MySQL 条件扣减、幂等、取消补偿](manager-api/src/main/java/cn/lili/knowledge/Fulfillment.java) |
+| 文件处理到一半服务重启怎么办 | [商品任务](framework/src/main/java/cn/lili/modules/knowledge/ProductTasks.java) 和 [Redis Stream 消费、租约恢复](manager-api/src/main/java/cn/lili/knowledge/ImportWorker.java) |
+| 如何隔离不同店铺、规格与发布版本 | [知识库](manager-api/src/main/java/cn/lili/knowledge/KnowledgeLibrary.java) 和 [混合检索](manager-api/src/main/java/cn/lili/knowledge/SearchEngine.java) |
+| 助手可以执行哪些操作 | [商家接口](manager-api/src/main/java/cn/lili/controller/seller/knowledge/) 和 [Vue 工作台](seller-workbench/Workbench.vue) |
+| 重复导入相同商品会怎样 | [分组事务与文件去重](framework/src/main/java/cn/lili/modules/knowledge/GoodsImportLedger.java) |
+| 运营离职如何撤权 | [角色、配置和历史查询](manager-api/src/main/java/cn/lili/controller/seller/knowledge/OperationsController.java) |
+| 重复通知会导致重复退款吗 | [本地事件表与状态迁移](manager-api/src/main/java/cn/lili/controller/seller/knowledge/LocalSettlementController.java) |
+
+## 上游工程说明
+
+下文为 Lilishop 原始说明，构建依赖以本仓库 [pom.xml](pom.xml) 为准。
+
 <div align="center">
   <img src="https://lilishop-oss.oss-cn-beijing.aliyuncs.com/4c864e133c2944efad1f7282ac8a3b9e.png" width="80" alt="Lilishop Logo" />
   <h1>Lilishop(PickMall) 开源商城系统 - 后端服务 (Java 21 / Spring Boot 4)</h1>

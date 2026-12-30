@@ -62,11 +62,18 @@ public class MessageDispatcher {
         this.stockFlowMessageListener = stockFlowMessageListener;
     }
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private cn.lili.knowledge.ImportWorker knowledgeJobs;
+
     public void dispatch(QueueMessage message) {
         if (message == null || message.getTopic() == null) {
             return;
         }
         try {
+            if ("kbJobs".equals(message.getTopic()) && knowledgeJobs != null) {
+                knowledgeJobs.run(Long.parseLong(new String(message.getBody(), StandardCharsets.UTF_8)));
+                return;
+            }
             if (topicEquals(message, properties.getGoodsTopic())) {
                 goodsMessageListener.onMessage(message);
                 wxChannelsGoodsSyncListener.onMessage(message);

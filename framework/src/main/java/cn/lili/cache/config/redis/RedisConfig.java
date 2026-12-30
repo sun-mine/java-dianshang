@@ -118,6 +118,7 @@ public class RedisConfig {
             }
         } else {
             SingleServerConfig singleServerConfig = config.useSingleServer();
+            singleServerConfig.setDatabase(redisProperties.getDatabase());
             singleServerConfig.setAddress(REDIS_PREFIX + redisProperties.getHost() + ":" + redisProperties.getPort());
             if (CharSequenceUtil.isNotEmpty(redisProperties.getPassword())) {
                 singleServerConfig.setPassword(redisProperties.getPassword());

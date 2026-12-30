@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>商家商品导入</title>
+    <script src="/config.js"></script>
+    <script>
+      BASE.API_DEV.seller = BASE.API_PROD.seller = location.origin
+    </script>
+  </head>
+  <body style="background: #f4f6f8">
+    <div id="catalog"></div>
+    <script type="module">
+      import { createApp, h, ref } from 'vue'
+      import { createPinia } from 'pinia'
+      import { setupElementPlus } from './src/plugins/element'
+      import GoodsImportDialog from './src/views/goods/goods-seller/components/GoodsImportDialog.vue'
+      import { ElButton } from 'element-plus'
+      const open = ref(true)
+      const app = createApp({
+        setup() {
+          return () =>
+            h(
+              'main',
+              {
+                style:
+                  'max-width:900px;margin:5vh auto;padding:30px;color:#163438;font:16px/1.7 system-ui;background:white;border-radius:14px',
+              },
+              [
+                h('a', { href: '/knowledge.html', style: 'color:#107664' }, '← 返回商家工作台'),
+                h('h2', '商品批量导入'),
+                h(
+                  'p',
+                  '使用 Lilishop 多规格模板。保存成功的规格会在工作台生成待审核资料。同一文件重复提交时复用已保存的商品。',
+                ),
+                h(
+                  ElButton,
+                  { type: 'primary', onClick: () => (open.value = true) },
+                  () => '选择商品表格',
+                ),
+                h(GoodsImportDialog, {
+                  modelValue: open.value,
+                  'onUpdate:modelValue': (v) => (open.value = v),
+                }),
+              ],
+            )
+        },
+      })
+      app.use(createPinia())
+      setupElementPlus(app)
+      app.mount('#catalog')
+    </script>
+  </body>
+</html>

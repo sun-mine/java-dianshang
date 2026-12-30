@@ -154,8 +154,12 @@ public class RedisQueueConsumer {
      *
      * @return Redis Stream Key 列表
      */
+    @org.springframework.beans.factory.annotation.Value("${lili.knowledge.enabled:false}")
+    private boolean knowledgeEnabled;
+
     List<String> buildStreamKeys() {
         List<String> keys = new ArrayList<>();
+        if (knowledgeEnabled) addStreamKey(keys, "kbJobs");
         addStreamKey(keys, properties.getGoodsTopic());
         addStreamKey(keys, properties.getOrderTopic());
         addStreamKey(keys, properties.getMemberTopic());

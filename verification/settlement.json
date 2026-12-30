@@ -1,0 +1,66 @@
+{
+  "order": {
+    "store_id": "88001",
+    "item_sn": "SBa516c7d4bc264d55",
+    "amount_fen": 9800,
+    "state": "REFUNDED",
+    "tracking": "LOCAL-01",
+    "updated_at": "2026-12-30T10:43:00.863"
+  },
+  "events": [
+    {
+      "store_id": "88001",
+      "event_id": "9d9a607f5181465b9fae3367e4a606ea",
+      "item_sn": "SBa516c7d4bc264d55",
+      "kind": "PAY",
+      "amount_fen": 9800,
+      "tracking": "",
+      "resulting_state": "PAID",
+      "received_at": "2026-12-30T10:43:00.64"
+    },
+    {
+      "store_id": "88001",
+      "event_id": "41ff095c8b7248a2810fc2e8f6519b61",
+      "item_sn": "SBa516c7d4bc264d55",
+      "kind": "SHIP",
+      "amount_fen": 0,
+      "tracking": "LOCAL-01",
+      "resulting_state": "SHIPPED",
+      "received_at": "2026-12-30T10:43:00.763"
+    },
+    {
+      "store_id": "88001",
+      "event_id": "a1c3da785bab4f7a9c88b0d1315a412d",
+      "item_sn": "SBa516c7d4bc264d55",
+      "kind": "DELIVER",
+      "amount_fen": 0,
+      "tracking": "LOCAL-01",
+      "resulting_state": "DELIVERED",
+      "received_at": "2026-12-30T10:43:00.834"
+    },
+    {
+      "store_id": "88001",
+      "event_id": "f6ed7cf9d1d04a70915c98f6c77d4ab7",
+      "item_sn": "SBa516c7d4bc264d55",
+      "kind": "REFUND",
+      "amount_fen": 9800,
+      "tracking": "",
+      "resulting_state": "REFUNDED",
+      "received_at": "2026-12-30T10:43:00.861"
+    }
+  ],
+  "duplicatePayments": 12,
+  "rejected": [
+    "需要先付款",
+    "金额或模拟运单号不匹配",
+    "沙箱订单不可用",
+    "订单不能重复付款",
+    "事件号已被其他请求占用",
+    "金额或模拟运单号不匹配",
+    "发货信息不匹配",
+    "当前状态不能全额退款",
+    "当前状态不能全额退款",
+    "请核实支付、退款或赠品状态"
+  ],
+  "orderRow": "CANCELLED\tCANCEL\t9800\t0\tALL_REFUND\tRECEIVED\tLOCAL-01\t1\t1\t1"
+}

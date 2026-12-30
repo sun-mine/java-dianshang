@@ -1,0 +1,2 @@
+ALTER TABLE li_kb_job ADD COLUMN created_at datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3);
+ALTER TABLE li_kb_revision MODIFY created_at datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3);

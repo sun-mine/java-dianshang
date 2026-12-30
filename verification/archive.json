@@ -1,0 +1,21 @@
+{
+  "job": {
+    "id": 181,
+    "title": "scan-f287394dc2.pdf",
+    "state": "DONE",
+    "attempt": 1,
+    "epoch": 1,
+    "error": null
+  },
+  "bytes": 35642,
+  "sha256": "e21567996ed6ee668f638f3f94a96bf8c3939f233afd67bbe4d68d2af8fd6d5e",
+  "identical": [
+    "owner",
+    "editor"
+  ],
+  "denied": [
+    "agent",
+    "other store"
+  ],
+  "draft": "DRAFT\tNULL\t第1页 [OCR，待核对] LILISHOP CARE GUIDE\\nHAND WASH ONLY\\n500 ML"
+}

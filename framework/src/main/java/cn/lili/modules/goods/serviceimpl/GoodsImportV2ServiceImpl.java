@@ -43,6 +43,9 @@ public class GoodsImportV2ServiceImpl implements GoodsImportV2Service {
     /** 商品分类服务 */
     private final CategoryService categoryService;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private cn.lili.modules.knowledge.GoodsImportLedger ledger;
+
     /** 分类品牌关联服务 */
     private final CategoryBrandService categoryBrandService;
 
@@ -84,6 +87,7 @@ public class GoodsImportV2ServiceImpl implements GoodsImportV2Service {
                     + grouping.groups.size() + "个，请拆分后重试");
         }
         GoodsImportV2LookupContext lookup = newLookupContext();
+        String fileHash = ledger == null ? null : ledger.digest(file);
         GoodsImportResultVO result = new GoodsImportResultVO();
         result.getFailList().addAll(grouping.fails);
         for (Map.Entry<Integer, List<Row>> entry : grouping.groups.entrySet()) {
@@ -92,7 +96,10 @@ public class GoodsImportV2ServiceImpl implements GoodsImportV2Service {
             String error = GoodsImportV2Validator.validateGroup(goodsNo, groupRows, lookup);
             if (error == null) {
                 try {
-                    goodsService.addGoods(GoodsImportV2DtoBuilder.buildGoodsOperationDTO(groupRows, lookup));
+                    java.util.function.Supplier<String> create = () ->
+                            goodsService.addGoods(GoodsImportV2DtoBuilder.buildGoodsOperationDTO(groupRows, lookup));
+                    result.getSuccessGoodsIds().add(ledger == null ? create.get()
+                            : ledger.saveOnce(lookup.getStoreId(), fileHash, goodsNo, create));
                     result.setSuccessCount(result.getSuccessCount() + 1);
                     continue;
                 } catch (Exception e) {

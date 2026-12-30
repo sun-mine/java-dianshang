@@ -10,6 +10,7 @@ spring:
     redis:
       host: ${LILI_REDIS_HOST:127.0.0.1}
       port: ${LILI_REDIS_PORT:6379}
+      database: ${LILI_REDIS_DATABASE:0}
       password: ${LILI_REDIS_PASSWORD:lilishop}
 
   # 主业务数据库连接配置（开发环境，可通过 LILI_DB_* 环境变量覆盖）

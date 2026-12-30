@@ -48,4 +48,9 @@ build/
 META-INF/
 deploy-api.yml
 docker-image.sh
-/docs/
+/docs/*
+!/docs/快手商家平台二次开发计划.md
+!/docs/fixtures/
+
+/.kb/
+/scripts/__pycache__/

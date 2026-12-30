@@ -1,0 +1,122 @@
+{
+  "nodes": 32,
+  "edges": 30,
+  "buildMs": 304.25,
+  "queries": 80,
+  "medianMs": {
+    "mysqlTcp": 1.739,
+    "kuzuEmbedded": 4.43
+  },
+  "tests": [
+    {
+      "store": "88001",
+      "item": "A1",
+      "matched": [
+        "DOC:10:1",
+        "DOC:11:1",
+        "DOC:12:1",
+        "DOC:13:1",
+        "DOC:14:1",
+        "DOC:15:1",
+        "DOC:16:1",
+        "DOC:17:1",
+        "DOC:3:1",
+        "DOC:4:1",
+        "DOC:5:1",
+        "DOC:6:1",
+        "DOC:7:1",
+        "DOC:8:1",
+        "DOC:9:1",
+        "PROMISE:8800100:V1:1"
+      ]
+    },
+    {
+      "store": "88001",
+      "item": "A2",
+      "matched": [
+        "DOC:10:1",
+        "DOC:11:1",
+        "DOC:12:1",
+        "DOC:13:1",
+        "DOC:14:1",
+        "DOC:15:1",
+        "DOC:16:1",
+        "DOC:17:1",
+        "DOC:3:1",
+        "DOC:4:1",
+        "DOC:5:1",
+        "DOC:6:1",
+        "DOC:7:1",
+        "DOC:8:1",
+        "DOC:9:1",
+        "PROMISE:8800100:V2:0"
+      ]
+    },
+    {
+      "store": "88001",
+      "item": "A3",
+      "matched": [
+        "DOC:10:1",
+        "DOC:11:1",
+        "DOC:12:1",
+        "DOC:13:1",
+        "DOC:14:1",
+        "DOC:15:1",
+        "DOC:16:1",
+        "DOC:17:1",
+        "DOC:3:1",
+        "DOC:4:1",
+        "DOC:5:1",
+        "DOC:6:1",
+        "DOC:7:1",
+        "DOC:8:1",
+        "DOC:9:1",
+        "PROMISE:8800100:V1:1"
+      ]
+    },
+    {
+      "store": "88001",
+      "item": "A4",
+      "matched": [
+        "DOC:10:1",
+        "DOC:11:1",
+        "DOC:12:1",
+        "DOC:13:1",
+        "DOC:14:1",
+        "DOC:15:1",
+        "DOC:16:1",
+        "DOC:17:1",
+        "DOC:3:1",
+        "DOC:4:1",
+        "DOC:5:1",
+        "DOC:6:1",
+        "DOC:7:1",
+        "DOC:8:1",
+        "DOC:9:1"
+      ]
+    },
+    {
+      "store": "88002",
+      "item": "B1",
+      "matched": [
+        "DOC:19:1",
+        "PROMISE:8800200:V1:2"
+      ]
+    },
+    {
+      "store": "88001",
+      "item": "B1",
+      "matched": []
+    },
+    {
+      "store": "88002",
+      "item": "A1",
+      "matched": []
+    },
+    {
+      "store": "88001",
+      "item": "X",
+      "matched": []
+    }
+  ]
+}

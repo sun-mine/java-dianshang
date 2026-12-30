@@ -76,6 +76,9 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class GoodsServiceImpl implements GoodsService {
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private cn.lili.modules.knowledge.ProductTasks productTasks;
+
 
     /** 商品数据访问 */
     private final GoodsMapper goodsMapper;
@@ -196,6 +199,7 @@ public class GoodsServiceImpl implements GoodsService {
             goodsSearchParamService.syncByGoodsId(goods.getId(), goods.getParams());
         }
         this.goodsSkuService.add(goods, goodsOperationDTO);
+        if (productTasks != null) productTasks.enqueue(goods.getId());
         if (goodsOperationDTO.getGoodsGalleryList() != null && !goodsOperationDTO.getGoodsGalleryList().isEmpty()) {
             this.goodsGalleryService.add(goodsOperationDTO.getGoodsGalleryList(), goods.getId());
         }
@@ -244,6 +248,7 @@ public class GoodsServiceImpl implements GoodsService {
             goodsSearchParamService.syncByGoodsId(goods.getId(), goods.getParams());
         }
         this.goodsSkuService.update(goods, goodsOperationDTO);
+        if (productTasks != null) productTasks.enqueue(goodsId);
         if (goodsOperationDTO.getGoodsGalleryList() != null && !goodsOperationDTO.getGoodsGalleryList().isEmpty()) {
             this.goodsGalleryService.add(goodsOperationDTO.getGoodsGalleryList(), goods.getId());
         }

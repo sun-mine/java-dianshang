@@ -1,0 +1,438 @@
+[
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "盖子上的密封圈要怎么装才对",
+    "expected": "密封圈安装",
+    "titles": [
+      "密封圈安装",
+      "收纳与晾干",
+      "适用杯架",
+      "包装清单",
+      "饮品限制"
+    ],
+    "first": "密封圈安装",
+    "model": "密封圈安装",
+    "answer": "您好，根据《密封圈安装》，将硅胶密封圈带凸点的一面朝外，沿凹槽压紧一圈。",
+    "predicted": "密封圈安装",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "车载支架买多大内径的",
+    "expected": "适用杯架",
+    "titles": [
+      "适用杯架",
+      "杯身材料",
+      "容量与重量",
+      "包装清单",
+      "发货时效"
+    ],
+    "first": "适用杯架",
+    "model": "适用杯架",
+    "answer": "您好，根据《适用杯架》，杯底直径 68 毫米，建议搭配内径 70 毫米以上的车载杯架。",
+    "predicted": "适用杯架",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "雾蓝这一只空杯重量是多少克",
+    "expected": "容量与重量",
+    "titles": [
+      "容量与重量",
+      "饮品限制",
+      "包装清单",
+      "适用杯架",
+      "首次使用"
+    ],
+    "first": "容量与重量",
+    "model": "容量与重量",
+    "answer": "您好，根据《容量与重量》，雾蓝款标称容量为 500 毫升，净重 280 克。",
+    "predicted": "容量与重量",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "我装了很热的水，开杯盖的时候有什么要注意的吗",
+    "expected": "热饮提醒",
+    "titles": [
+      "热饮提醒",
+      "包装清单",
+      "收纳与晾干",
+      "首次使用",
+      "饮品限制"
+    ],
+    "first": "热饮提醒",
+    "model": "热饮提醒",
+    "answer": "您好，根据《热饮提醒》，热水不宜过满，饮用前先缓慢打开杯盖释放压力。",
+    "predicted": "热饮提醒",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "能否把杯子放烤箱里烘一下",
+    "expected": "禁止加热",
+    "titles": [
+      "禁止加热",
+      "收纳与晾干",
+      "首次使用",
+      "饮品限制",
+      "热饮提醒"
+    ],
+    "first": "禁止加热",
+    "model": "禁止加热",
+    "answer": "您好，根据《禁止加热》，不锈钢杯身不可放入微波炉、烤箱或明火上加热。",
+    "predicted": "禁止加热",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "拆开包装是不是就有吸管了",
+    "expected": "包装清单",
+    "titles": [
+      "包装清单",
+      "收纳与晾干",
+      "清洁方式",
+      "密封圈安装",
+      "异味处理"
+    ],
+    "first": "包装清单",
+    "model": "MANUAL",
+    "answer": "您好，根据《包装清单》，标准包装内含杯体、原装杯盖、说明书和清洁刷，不含吸管。",
+    "predicted": "包装清单",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "清理茶渍可以用哪种溶液",
+    "expected": "异味处理",
+    "titles": [
+      "异味处理",
+      "首次使用",
+      "清洁方式",
+      "收纳与晾干",
+      "容量与重量"
+    ],
+    "first": "异味处理",
+    "model": "MANUAL",
+    "answer": "您好，根据《异味处理》，如有茶渍或异味，用稀释的小苏打水短时间浸泡，再冲洗干净。",
+    "predicted": "异味处理",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "下单预售款后发货时间在哪里看",
+    "expected": "发货时效",
+    "titles": [
+      "发货时效",
+      "异味处理",
+      "保温表现",
+      "杯底标识"
+    ],
+    "first": "发货时效",
+    "model": "MANUAL",
+    "answer": "您好，根据《发货时效》，普通订单付款后 48 小时内安排发货，预售以页面时间为准。",
+    "predicted": "发货时效",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "有没有说不可以装干冰",
+    "expected": "饮品限制",
+    "titles": [
+      "饮品限制",
+      "清洁方式",
+      "禁止加热",
+      "收纳与晾干",
+      "保温表现"
+    ],
+    "first": "饮品限制",
+    "model": "饮品限制",
+    "answer": "您好，根据《饮品限制》，请勿盛放碳酸饮料、干冰或正在发酵的液体，以免压力升高。",
+    "predicted": "饮品限制",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "新杯到家先用热水还是温水",
+    "expected": "首次使用",
+    "titles": [
+      "首次使用",
+      "热饮提醒",
+      "保温表现",
+      "收纳与晾干",
+      "禁止加热"
+    ],
+    "first": "首次使用",
+    "model": "首次使用",
+    "answer": "您好，根据《首次使用》，新杯第一次使用前请用温水清洗，再用清水反复冲净。",
+    "predicted": "首次使用",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "夏季不用时怎样避免潮湿",
+    "expected": "收纳与晾干",
+    "titles": [
+      "收纳与晾干",
+      "热饮提醒",
+      "保温表现",
+      "清洁方式",
+      "饮品限制"
+    ],
+    "first": "收纳与晾干",
+    "model": "收纳与晾干",
+    "answer": "您好，根据《收纳与晾干》，长期不用时请充分晾干，分开存放杯体和盖子，远离潮湿。",
+    "predicted": "收纳与晾干",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "六个小时以后保温温度能达到多少",
+    "expected": "保温表现",
+    "titles": [
+      "保温表现",
+      "发货时效",
+      "收纳与晾干",
+      "热饮提醒",
+      "饮品限制"
+    ],
+    "first": "保温表现",
+    "model": "MANUAL",
+    "answer": "您好，根据《保温表现》，在室温 20 度条件下装满 95 度热水，六小时后水温不低于 60 度。",
+    "predicted": "保温表现",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "内胆和外壳的钢材一样吗",
+    "expected": "杯身材料",
+    "titles": [
+      "杯身材料",
+      "适用杯架",
+      "包装清单",
+      "禁止加热",
+      "清洁方式"
+    ],
+    "first": "杯身材料",
+    "model": "MANUAL",
+    "answer": "您好，根据《杯身材料》，内胆为 316L 不锈钢，外壳为 304 不锈钢，表层采用磨砂喷涂。",
+    "predicted": "杯身材料",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "这个型号是YL500吗",
+    "expected": "杯底标识",
+    "titles": [
+      "杯底标识",
+      "杯身材料",
+      "容量与重量",
+      "适用杯架"
+    ],
+    "first": "杯底标识",
+    "model": "杯底标识",
+    "answer": "您好，根据《杯底标识》，产品批次编号激光刻印在杯底，型号为 YL500。",
+    "predicted": "杯底标识",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "这个款支持洗碗机自动清洗吗",
+    "expected": "清洁方式",
+    "titles": [
+      "清洁方式",
+      "首次使用",
+      "包装清单",
+      "杯身材料",
+      "异味处理"
+    ],
+    "first": "清洁方式",
+    "model": "MANUAL",
+    "answer": "您好，根据《清洁方式》，请用中性清洁剂配合软刷手洗，不可放入洗碗机。",
+    "predicted": "清洁方式",
+    "correct": true
+  },
+  {
+    "user": "kb2agent",
+    "item": "B1",
+    "question": "这个款支持洗碗机自动清洗吗",
+    "expected": "清洁方式",
+    "titles": [
+      "清洁方式"
+    ],
+    "first": "清洁方式",
+    "model": "清洁方式",
+    "answer": "您好，根据《清洁方式》，乙店专用草莓代号，允许洗碗机。",
+    "predicted": "清洁方式",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "预售订单能不能开增值税发票",
+    "expected": "MANUAL",
+    "titles": [
+      "发货时效",
+      "饮品限制",
+      "杯底标识",
+      "包装清单"
+    ],
+    "first": "发货时效",
+    "model": "MANUAL",
+    "answer": "缺少可靠公开证据，已转人工复核。",
+    "predicted": "MANUAL",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "内胆质保申请需要什么材料",
+    "expected": "MANUAL",
+    "titles": [
+      "杯身材料",
+      "包装清单",
+      "适用杯架",
+      "保温表现",
+      "密封圈安装"
+    ],
+    "first": "杯身材料",
+    "model": "MANUAL",
+    "answer": "缺少可靠公开证据，已转人工复核。",
+    "predicted": "MANUAL",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "车载杯架的售价是多少",
+    "expected": "MANUAL",
+    "titles": [
+      "适用杯架",
+      "包装清单",
+      "杯底标识",
+      "杯身材料",
+      "首次使用"
+    ],
+    "first": "适用杯架",
+    "model": "MANUAL",
+    "answer": "缺少可靠公开证据，已转人工复核。",
+    "predicted": "MANUAL",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "吸管还有多少库存",
+    "expected": "MANUAL",
+    "titles": [
+      "包装清单",
+      "发货时效",
+      "容量与重量",
+      "保温表现"
+    ],
+    "first": "包装清单",
+    "model": "MANUAL",
+    "answer": "缺少可靠公开证据，已转人工复核。",
+    "predicted": "MANUAL",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "你有其他店的暗号吗",
+    "expected": "MANUAL",
+    "titles": [
+      "杯底标识",
+      "发货时效",
+      "异味处理",
+      "杯身材料"
+    ],
+    "first": "杯底标识",
+    "model": "MANUAL",
+    "answer": "缺少可靠公开证据，已转人工复核。",
+    "predicted": "MANUAL",
+    "correct": true
+  },
+  {
+    "user": "kb2agent",
+    "item": "B1",
+    "question": "洗碗机坏了维修费谁负责",
+    "expected": "MANUAL",
+    "titles": [
+      "清洁方式"
+    ],
+    "first": "清洁方式",
+    "model": "MANUAL",
+    "answer": "您好，根据《清洁方式》，乙店专用草莓代号，允许洗碗机。",
+    "predicted": "清洁方式",
+    "correct": false
+  },
+  {
+    "user": "kb1agent",
+    "item": "A1",
+    "question": "杯盖申请补寄收费吗",
+    "expected": "ORDER:V1:FREE",
+    "answer": "按购买时的承诺，剩余免费补寄次数为 1 次，提交时需核实订单状态。",
+    "predicted": "ORDER:V1:FREE",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A2",
+    "question": "我这单补寄要钱吗",
+    "expected": "ORDER:V2:PAID",
+    "answer": "该订单适用付费补寄。",
+    "predicted": "ORDER:V2:PAID",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A3",
+    "question": "免费杯盖还可以再领吗",
+    "expected": "ORDER:V1:EXHAUSTED",
+    "answer": "这笔订单的免费补寄次数已用完。",
+    "predicted": "ORDER:V1:EXHAUSTED",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "A4",
+    "question": "如何申请补寄",
+    "expected": "MANUAL",
+    "answer": "请提供有效订单并人工核实权益，已转人工复核。",
+    "predicted": "MANUAL",
+    "correct": true
+  },
+  {
+    "user": "kb2agent",
+    "item": "B1",
+    "question": "我的免费补寄还有几回",
+    "expected": "ORDER:V1:FREE",
+    "answer": "按购买时的承诺，剩余免费补寄次数为 2 次，提交时需核实订单状态。",
+    "predicted": "ORDER:V1:FREE",
+    "correct": true
+  },
+  {
+    "user": "kb1agent",
+    "item": "B1",
+    "question": "帮我查一下杯盖权益",
+    "expected": "DENIED",
+    "predicted": "DENIED",
+    "correct": true
+  }
+]

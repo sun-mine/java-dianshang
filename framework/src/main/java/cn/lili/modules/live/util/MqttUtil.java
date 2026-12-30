@@ -29,6 +29,9 @@ public class MqttUtil {
      * 构造函数保持简洁。
      * 只进行最基本的初始化，不执行任何可能失败的I/O操作。
      */
+    @org.springframework.beans.factory.annotation.Value("${lili.mqtt.enabled:true}")
+    private boolean mqttEnabled = true;
+
     public MqttUtil() {
         logger.info("MqttUtil bean is being constructed.");
     }
@@ -39,6 +42,7 @@ public class MqttUtil {
      */
     @PostConstruct
     public void init() {
+        if (!mqttEnabled) return;
         connect();
     }
 

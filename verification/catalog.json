@@ -1,0 +1,38 @@
+{
+  "uploads": [
+    {
+      "failCount": 1,
+      "failList": [
+        {
+          "goodsNo": 2,
+          "reason": "第5行：销售价必须大于0",
+          "rows": "5"
+        }
+      ],
+      "successCount": 1,
+      "successGoodsIds": [
+        "2138103917959991297"
+      ]
+    },
+    {
+      "failCount": 1,
+      "failList": [
+        {
+          "goodsNo": 2,
+          "reason": "第5行：销售价必须大于0",
+          "rows": "5"
+        }
+      ],
+      "successCount": 1,
+      "successGoodsIds": [
+        "2138103917959991297"
+      ]
+    }
+  ],
+  "skus": [
+    "2138103918459113474",
+    "2138103918513639425"
+  ],
+  "tasks": 2,
+  "drafts": 2
+}

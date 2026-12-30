@@ -24,6 +24,7 @@ public class GoodsImportResultVO implements Serializable {
      */
     @Schema(description = "导入成功的商品数量")
     private Integer successCount = 0;
+    private List<String> successGoodsIds = new ArrayList<>();
 
     /**
      * 导入失败的商品数量（按商品组计）
